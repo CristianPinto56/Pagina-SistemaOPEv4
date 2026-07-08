@@ -1,0 +1,308 @@
+/* =========================================
+   1. VARIABLES DE COLOR (Extraídas del afiche)
+   ========================================= */
+:root {
+    --bg-light: #e4e2df; /* Color crema/grisáceo del fondo */
+    --text-dark: #1a1a1a; /* Negro del texto principal */
+    --accent-color: #55524d; /* Color gris-pardo del polerón */
+    --accent-green: #4a634e; /* NUEVO: Verde sutil y elegante para detalles */
+    
+    /* Variables para el efecto Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.3);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --glass-dark-bg: rgba(30, 30, 30, 0.7);
+}
+
+/* =========================================
+   2. ESTILOS GENERALES (Reset y Body)
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    /* Un gradiente sutil para dar profundidad al fondo */
+    background: linear-gradient(135deg, #f0efe9 0%, #d5d3ce 100%);
+}
+
+/* =========================================
+   3. HEADER Y NAVEGACIÓN
+   ========================================= */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    /* Un ligero glassmorphism para el menú superior */
+    background: rgba(228, 226, 223, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    margin-left: 25px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+/* DETALLE VERDE SUTIL: Al pasar el mouse por el menú */
+.nav-links a:hover {
+    color: var(--accent-green);
+}
+
+/* =========================================
+   4. HERO SECTION
+   ========================================= */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px 5%;
+    min-height: 80vh;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    font-weight: 900;
+}
+
+/* Efecto de "texto hueco" inspirado en el afiche */
+.texto-hueco {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--text-dark);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    max-width: 500px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--text-dark);
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background 0.3s, transform 0.2s;
+}
+
+/* DETALLE VERDE SUTIL: Al pasar el mouse por el botón principal */
+.btn:hover {
+    background-color: var(--accent-green);
+    transform: translateY(-3px);
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image img {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* =========================================
+   5. SECCIÓN COLECCIÓN (Tarjetas de Productos)
+   ========================================= */
+.coleccion {
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    letter-spacing: 1px;
+}
+
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* Glassmorphism central para las tarjetas */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px); /* Genera el desenfoque estilo vidrio */
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.glass:hover {
+    transform: translateY(-10px);
+}
+
+/* Estilos de los contenedores de imágenes */
+.img-provisoria {
+    width: 100%;
+    height: 250px;
+    background-color: transparent; /* Fondo transparente para que resalte la ropa */
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.img-provisoria img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Ajusta la imagen completa sin recortar nada */
+}
+
+.glass h3 {
+    margin-top: 20px;
+    font-size: 1.5rem;
+}
+
+.glass p {
+    color: #444;
+    font-size: 0.95rem;
+    margin-top: 5px;
+}
+
+/* =========================================
+   6. BENEFICIOS (Caja oscura)
+   ========================================= */
+.beneficios {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 30px 5%;
+    margin: 40px 5%;
+    border-radius: 20px;
+    color: #fff;
+}
+
+/* Glassmorphism oscuro basado en la caja inferior del afiche */
+.glass-dark {
+    background: var(--glass-dark-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.beneficio-item {
+    margin: 10px;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   7. FOOTER
+   ========================================= */
+.footer {
+    text-align: center;
+    padding: 40px 5% 20px;
+    margin-top: 50px;
+}
+
+.footer-content p {
+    font-weight: bold;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px; 
+}
+
+/* Estilos para el contacto de WhatsApp */
+.whatsapp-contact {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.icono-wsp {
+    width: 24px;
+    height: 24px;
+    opacity: 0.85; 
+    transition: transform 0.3s ease;
+}
+
+/* DETALLE VERDE SUTIL: Al pasar el mouse por el número de WhatsApp */
+.whatsapp-contact:hover {
+    color: var(--accent-green);
+}
+
+.whatsapp-contact:hover .icono-wsp {
+    transform: scale(1.1);
+}
+
+.copyright {
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding-top: 20px;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* =========================================
+   8. RESPONSIVIDAD (Móviles y Tablets)
+   ========================================= */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.8rem;
+    }
+
+    .nav-links {
+        display: none; 
+    }
+
+    .beneficios {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+}
